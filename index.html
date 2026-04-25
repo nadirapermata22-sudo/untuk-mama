@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Selamat Ulang Tahun Mama 🌸 - Kue Spesial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* mencegah blur saat interaksi */
+  }
+
+  body {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44dff 30%, #ff9acd 60%, #ffb3de 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    font-family: 'Lato', sans-serif;
+    position: relative;
+  }
+
+  /* ===== FLOATING FLOWERS & BUTTERFLIES ===== */
+  .flower-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .float-item {
+    position: absolute;
+    font-size: 28px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.1));
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== ENVELOPE SCREEN ===== */
+  #envelope-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 30% 40%, #c9405e, #a0004f, #4a0027);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    cursor: pointer;
+    transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  }
+
+  .envelope-wrapper {
+    text-align: center;
+    color: white;
+    animation: gentlePulse 2s infinite;
+    backdrop-filter: blur(3px);
+    background: rgba(255,255,240,0.1);
+    padding: 2rem 3rem;
+    border-radius: 70px;
+  }
+
+  .envelope-icon {
+    font-size: 130px;
+    display: inline-block;
+    animation: envelopeShake 1.5s infinite;
+    filter: drop-shadow(0 0 15px #ffb0cf);
+  }
+
+  @keyframes envelopeShake {
+    0%,100%{ transform: translateY(0);}
+    50%{ transform: translateY(-12px);}
+  }
+
+  .envelope-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #fff0f5;
+    text-shadow: 0 4px 12px #d44f7a;
+  }
+
+  .envelope-sub {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    margin-top: 10px;
+    background: #ffdfe8;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 60px;
+    color: #b0005a;
+    font-weight: bold;
+  }
+
+  @keyframes gentlePulse {
+    0%,100%{ transform: scale(1);}
+    50%{ transform: scale(1.02);}
+  }
+
+  #envelope-screen.opening {
+    animation: openEnvelopeMagic 1s ease forwards;
+  }
+
+  @keyframes openEnvelopeMagic {
+    0% { transform: scale(1); opacity: 1; border-radius: 0; }
+    30% { transform: scale(1.1) rotate(2deg); opacity: 0.9; background: #ffb8d2; }
+    100% { transform: scale(0) rotate(10deg); opacity: 0; display: none; }
+  }
+
+  /* ===== MAIN CARD ===== */
+  #main-card {
+    position: relative;
+    z-index: 15;
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    display: none;
+    animation: cardGlide 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes cardGlide {
+    0% { opacity: 0; transform: translateY(60px) rotateX(-10deg); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0); }
+  }
+
+  .card-inner {
+    background: linear-gradient(145deg, #fff9fd, #fff0f8, #ffeaf4);
+    border-radius: 60px 60px 70px 70px;
+    padding: 30px 30px 50px;
+    box-shadow: 0 35px 55px rgba(150, 0, 80, 0.3), inset 0 1px 4px rgba(255,255,245,0.9);
+    border: 2px solid #ffc0e0;
+    backdrop-filter: blur(1px);
+  }
+
+  .main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.2rem;
+    background: linear-gradient(135deg, #c51f6e, #ab28e0, #ff5d9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.2;
+  }
+
+  .photo-frame {
+    position: relative;
+    margin: 15px auto;
+    width: fit-content;
+    transition: transform 0.3s;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    background: linear-gradient(90deg, #ff9acd, #c44dff, #ff6b9d);
+    border-radius: 25px;
+    animation: borderFlow 3s infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes borderFlow {
+    0% { opacity: 0.6; border-radius: 20px; }
+    100% { opacity: 1; border-radius: 40px; background: linear-gradient(270deg, #ff6b9d, #c44dff, #ff9acd);}
+  }
+
+  .photo-frame img {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 20px;
+    position: relative;
+    z-index: 2;
+    border: 4px solid white;
+    box-shadow: 0 10px 25px #c15a8a;
+    transition: 0.3s;
+  }
+
+  .photo-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #bc2d72;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+
+  .message-box {
+    background: rgba(255, 230, 245, 0.6);
+    border-radius: 40px;
+    padding: 22px;
+    margin: 20px 0;
+    border-left: 8px solid #ff7eb6;
+  }
+
+  .message-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: #5f2c4a;
+    line-height: 1.7;
+  }
+
+  /* ===== CAKE SUPER DETAIL + INTERAKTIF ===== */
+  .cake-section {
+    text-align: center;
+    background: #ffeef5c9;
+    border-radius: 50px;
+    padding: 20px 15px;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+
+  #cake-3d-wrapper {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: inline-block;
+  }
+  #cake-3d-wrapper:active {
+    transform: scale(0.98);
+  }
+
+  .cake-svg {
+    filter: drop-shadow(0 12px 15px rgba(0,0,0,0.2));
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  /* sprinkle animasi */
+  .sprinkle {
+    animation: sparkGlow 1.8s infinite alternate;
+  }
+
+  @keyframes sparkGlow {
+    0% { opacity: 0.5; transform: scale(0.9);}
+    100% { opacity: 1; transform: scale(1.1);}
+  }
+
+  .blow-btn {
+    padding: 15px 45px;
+    background: linear-gradient(125deg, #ff4d8c, #b442e0);
+    border: none;
+    border-radius: 60px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 10px 0 #6f2c68;
+    cursor: pointer;
+    transition: 0.07s linear;
+    margin-top: 18px;
+  }
+
+  .blow-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #6f2c68;
+  }
+
+  .blow-btn:disabled {
+    opacity: 0.6;
+    transform: translateY(0);
+    cursor: default;
+    filter: grayscale(0.1);
+  }
+
+  #wish-reveal {
+    display: none;
+    margin-top: 28px;
+    background: radial-gradient(circle, #ffefe2, #ffe0f0);
+    border-radius: 70px;
+    padding: 18px;
+    animation: bounceWish 0.7s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+
+  @keyframes bounceWish {
+    0% { transform: scale(0.3) rotate(-5deg); opacity: 0;}
+    70% { transform: scale(1.05) rotate(2deg);}
+    100% { transform: scale(1) rotate(0);}
+  }
+
+  .secret-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.9rem;
+    color: #b81b6b;
+    font-weight: bold;
+  }
+
+  .confetti-piece {
+    position: fixed;
+    width: 12px;
+    height: 18px;
+    top: -30px;
+    z-index: 200;
+    animation: confettiRain linear forwards;
+  }
+
+  @keyframes confettiRain {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1;}
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0;}
+  }
+
+  /* efek microphone hover */
+  .microphone-tip {
+    font-size: 0.8rem;
+    background: #e3c2d5;
+    display: inline-block;
+    border-radius: 30px;
+    padding: 3px 14px;
+    margin-top: 5px;
+    color: #a13e6b;
+  }
+
+  @media (max-width: 550px) {
+    .main-title { font-size: 2.1rem; }
+    .photo-frame img { max-width: 280px; }
+    .blow-btn { font-size: 1.3rem; padding: 10px 25px; }
+    .secret-message { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flower-container" id="flowerContainer"></div>
+
+<div id="envelope-screen" onclick="openCard()">
+  <div class="envelope-wrapper">
+    <span class="envelope-icon">💌✨</span>
+    <div class="envelope-text">Surat Cinta untuk Mama</div>
+    <div class="envelope-sub">💖 Ketuk untuk membuka kejutan 💖</div>
+  </div>
+</div>
+
+<div id="main-card">
+  <div class="card-inner">
+    <div class="card-header" style="text-align:center;">
+      <div class="main-title">🌸 Selamat Ulang Tahun 🌸</div>
+      <div class="main-title" style="font-size:3rem;">Mama Tercinta 💗</div>
+    </div>
+
+    <div class="photo-section" style="display: flex; justify-content: center;">
+      <div class="photo-frame">
+        <!-- GANTI dengan gambar mama & aa jika ingin, tapi tetap menggunakan nama file mama aa.jpg -->
+        <img src="mama aa.jpg" alt="Mama dan Aa" onerror="this.src='https://placehold.co/400x300/ffc0e0/ff69b4?text=Mama+%26+Aa+Tersayang'">
+        <div class="photo-caption">💞 Pelukan hangat untuk Mama 💞</div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <p>
+        💗 Untuk malaikat terindah di dunia,<br><br>
+        Setiap detik bersamamu adalah anugerah. Di hari ulang tahunmu, izinkan aku membisikkan rasa syukur terdalam. 
+        <strong>Terima kasih telah menjadi rumah pertama hatiku.</strong> Semoga setiap lilin yang menyala membawa seribu kebahagiaan untukmu. I love you, Mama! 🌹
+      </p>
+    </div>
+
+    <!-- KUE INTERAKTIF + DETAIL + TIUP SENSOR SUARA (opsional) dan sentuhan -->
+    <div class="cake-section">
+      <div id="cake-3d-wrapper">
+        <svg class="cake-svg" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" style="cursor: pointer;">
+          <defs>
+            <linearGradient id="cakeLayer1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffd966" />
+              <stop offset="100%" stop-color="#e6a84b" />
+            </linearGradient>
+            <linearGradient id="cakeLayer2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f9bd7a" />
+              <stop offset="100%" stop-color="#d48a45" />
+            </linearGradient>
+            <linearGradient id="cakeLayer3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fcb084" />
+              <stop offset="100%" stop-color="#c96f3a" />
+            </linearGradient>
+            <radialGradient id="glaze" cx="50%" cy="0%" r="80%">
+              <stop offset="0%" stop-color="#ffdfbf" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffb277" stop-opacity="0.5"/>
+            </radialGradient>
+            <filter id="shadowCake" x="-10%" y="-10%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#894e3a" flood-opacity="0.3"/>
+            </filter>
+          </defs>
+          
+          <!-- Base plate / piring cantik -->
+          <ellipse cx="200" cy="315" rx="140" ry="22" fill="#ffbcd9" stroke="#e982b0" stroke-width="2"/>
+          <ellipse cx="200" cy="312" rx="130" ry="16" fill="#ffe2f0" />
+          
+          <!-- Layer 3 (bawah) -->
+          <rect x="70" y="250" width="260" height="60" rx="14" fill="url(#cakeLayer3)" filter="url(#shadowCake)"/>
+          <path d="M70 250 L330 250 Q330 240 320 235 L80 235 Q70 240 70 250Z" fill="#ed8a54" opacity="0.8"/>
+          <!-- Taburan coklat di layer3 -->
+          <circle cx="120" cy="272" r="3" fill="#9b5530"/>
+          <circle cx="170" cy="280" r="3.5" fill="#9b5530"/>
+          <circle cx="250" cy="265" r="3" fill="#9b5530"/>
+          <circle cx="290" cy="278" r="3.5" fill="#9b5530"/>
+          <circle cx="210" cy="285" r="2.8" fill="#a5613a"/>
+          
+          <!-- Layer 2 (tengah) -->
+          <rect x="100" y="190" width="200" height="65" rx="12" fill="url(#cakeLayer2)"/>
+          <path d="M100 190 L300 190 Q300 178 290 174 L110 174 Q100 178 100 190Z" fill="#e8ac70"/>
+          <!-- cream middle -->
+          <rect x="105" y="185" width="190" height="12" rx="6" fill="#fff0d4" opacity="0.8"/>
+          
+          <!-- Layer 1 (atas) -->
+          <rect x="115" y="130" width="170" height="60" rx="12" fill="url(#cakeLayer1)"/>
+          <path d="M115 130 L285 130 Q285 118 275 115 L125 115 Q115 118 115 130Z" fill="#ffcf8a"/>
+          <!-- lapisan frosting -->
+          <path d="M115 130 Q140 138 170 130 Q200 122 230 130 Q260 138 285 130 L285 136 Q260 144 230 136 Q200 128 170 136 Q140 144 115 136Z" fill="#fff2d9" opacity="0.9"/>
+
+          <!-- hiasan sprinkle + butiran warna-warni -->
+          <circle cx="150" cy="145" r="3.5" fill="#ff5e7e" class="sprinkle"/>
+          <circle cx="200" cy="142" r="3.5" fill="#ffdb5e" class="sprinkle"/>
+          <circle cx="250" cy="148" r="3.5" fill="#7ef0ba" class="sprinkle"/>
+          <circle cx="180" cy="158" r="3" fill="#b76eff" class="sprinkle"/>
+          <circle cx="225" cy="155" r="3.2" fill="#ff9f4a" class="sprinkle"/>
+          
+          <!-- ceri diatas kue -->
+          <circle cx="200" cy="122" r="10" fill="#d64045" stroke="#a2342e" stroke-width="1.5"/>
+          <path d="M200 113 L198 101 L205 104Z" fill="#227722" stroke="#0f480f" stroke-width="1"/>
+          
+          <!-- LILIN + API interaktif dengan group id "candleGroup" -->
+          <g id="candleGroup">
+            <!-- Lilin 1 -->
+            <rect x="148" y="75" width="12" height="45" rx="3" fill="#ffb3de" stroke="#e07c9e" stroke-width="1"/>
+            <rect x="146" y="74" width="16" height="7" rx="3" fill="#ff4081"/>
+            <!-- Api 1 -->
+            <path id="flame1" d="M154 50 Q162 55 154 72 Q146 55 154 50Z" fill="#ff7e33" class="candle-flame" stroke="#ffc576" stroke-width="1">
+              <animate attributeName="d" dur="0.25s" repeatCount="indefinite" values="M154 48 Q163 54 154 74 Q145 54 154 48Z;M154 50 Q161 56 154 73 Q147 56 154 50Z;M154 48 Q162 53 154 75 Q146 53 154 48Z"/>
+              <animate attributeName="fill" dur="0.2s" repeatCount="indefinite" values="#ff9033;#ffc64d;#ff7e33"/>
+            </path>
+            <circle cx="154" cy="50" r="7" fill="#fff59f" opacity="0.7">
+              <animate attributeName="r" dur="0.3s" repeatCount="indefinite" values="6;8;5"/>
+            </circle>
+
+            <!-- Lilin 2 (tengah, lebih tinggi) -->
+            <rect x="194" y="65" width="14" height="52" rx="3" fill="#ffc0e8" stroke="#e07c9e" stroke-width="1"/>
+            <rect x="192" y="64" width="18" height="7" rx="3" fill="#ff4d94"/>
+            <path id="flame2" d="M201 38 Q211 45 201 64 Q191 45 201 38Z" fill="#ffb03a" class="candle-flame" stroke="#ffea99" stroke-width="1">
+              <animate attributeName="d" dur="0.28s" repeatCount="indefinite" values="M201 36 Q212 44 201 66 Q190 44 201 36Z;M201 39 Q210 46 201 65 Q192 46 201 39Z;M201 37 Q211 43 201 67 Q191 43 201 37Z"/>
+              <animate attributeName="fill" dur="0.22s" repeatCount="indefinite" values="#ffa337;#ffde72;#ff9433"/>
+            </path>
+            <circle cx="201" cy="38" r="8" fill="#ffeeaa" opacity="0.7">
+              <animate attributeName="r" dur="0.25s" repeatCount="indefinite" values="7;9;6"/>
+            </circle>
+
+            <!-- Lilin 3 -->
+            <rect x="237" y="74" width="12" height="46" rx="3" fill="#ffb3de" stroke="#e07c9e"/>
+            <rect x="235" y="73" width="16" height="7" rx="3" fill="#ff4081"/>
+            <path id="flame3" d="M243 48 Q252 54 243 74 Q234 54 243 48Z" fill="#ff8833" class="candle-flame">
+              <animate attributeName="d" dur="0.3s" repeatCount="indefinite" values="M243 46 Q253 53 243 76 Q233 53 243 46Z;M243 49 Q251 55 243 74 Q235 55 243 49Z;M243 47 Q252 52 243 75 Q234 52 243 47Z"/>
+              <animate attributeName="fill" dur="0.19s" repeatCount="indefinite" values="#ff9933;#ffcd61;#ff8330"/>
+            </path>
+            <circle cx="243" cy="48" r="6.5" fill="#fff3b0" opacity="0.7">
+              <animate attributeName="r" dur="0.27s" repeatCount="indefinite" values="6;8;6.5"/>
+            </circle>
+          </g>
+          
+          <!-- teks Happy Birthday di kue -->
+          <text x="200" y="210" text-anchor="middle" font-family="Dancing Script" font-size="24" fill="#fff7e8" font-weight="bold" stroke="#c46477" stroke-width="0.7">✨ Happy B'day ✨</text>
+        </svg>
+      </div>
+      
+      <!-- Tombol tiup + fitur deteksi mikrofon opsional -->
+      <div>
+        <button class="blow-btn" id="blowBtn">🎂 Tiup Lilin Mama! 🕯️</button>
+        <div class="microphone-tip" id="micTip">🎤 Klik tombol atau tiup ke mikrofon (jika diizinkan)</div>
+      </div>
+      
+      <!-- Pesan setelah lilin padam -->
+      <div id="wish-reveal">
+        <div class="secret-message">💖✨ Semoga Mama selalu sehat, bahagia, dan dicintai selamanya ✨💖</div>
+        <div style="font-size:1.3rem; margin-top:8px;">🎁 Doa terbaik untuk perempuan hebat! 🎁</div>
+        <div style="font-size:2rem;">🎂🥳❤️</div>
+        <div id="extraSuprise"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========== BUKA KARTU ==========
+  function openCard() {
+    const env = document.getElementById('envelope-screen');
+    env.classList.add('opening');
+    setTimeout(() => {
+      env.style.display = 'none';
+      document.getElementById('main-card').style.display = 'block';
+      startFlowersAndButterflies(); // tambah efek meriah
+      // mainkan musik? tidak perlu, namun kita bisa getar efek ringan
+    }, 900);
+  }
+
+  function startFlowersAndButterflies() {
+    // lebih meriah saat kartu terbuka
+    for(let i=0;i<20;i++) {
+      setTimeout(() => addFloatingItem(), i*100);
+    }
+  }
+
+  function addFloatingItem() {
+    const container = document.getElementById('flowerContainer');
+    const item = document.createElement('div');
+    const icons = ['🌸', '🌺', '🌼', '🦋', '💖', '🎂', '✨'];
+    item.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+    item.classList.add('float-item');
+    item.style.left = Math.random() * 100 + 'vw';
+    item.style.fontSize = (20 + Math.random() * 30) + 'px';
+    item.style.animationDuration = (4 + Math.random() * 6) + 's';
+    item.style.animationDelay = (Math.random() * 2) + 's';
+    container.appendChild(item);
+    setTimeout(() => item.remove(), 8000);
+  }
+
+  // variabel state lilin
+  let candlesBlown = false;
+
+  // Animasi confetti lebih semarak
+  function shootHeavyConfetti() {
+    for (let i = 0; i < 130; i++) {
+      const conf = document.createElement('div');
+      conf.classList.add('confetti-piece');
+      const colors = ['#ff6b9d', '#c44dff', '#ffde59', '#ffb347', '#5bc0ff', '#f06292', '#ba6bff'];
+      conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      conf.style.width = (6 + Math.random() * 12) + 'px';
+      conf.style.height = (8 + Math.random() * 14) + 'px';
+      conf.style.left = Math.random() * 100 + '%';
+      conf.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+      conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 3000);
+    }
+
+    // juga tambahkan kembang api pelangi
+    for(let i=0;i<40;i++) {
+      setTimeout(() => addFloatingItem(), i*50);
+    }
+  }
+
+  // fungsi matikan lilin di SVG
+  function extinguishCandles() {
+    if(candlesBlown) return;
+    candlesBlown = true;
+    const candleGroup = document.getElementById('candleGroup');
+    if(candleGroup) {
+      candleGroup.style.display = 'none';
+    }
+    document.getElementById('wish-reveal').style.display = 'block';
+    const blowBtn = document.getElementById('blowBtn');
+    if(blowBtn) blowBtn.disabled = true;
+    // tambahkan efek glitter cake
+    const svgCake = document.querySelector('.cake-svg');
+    if(svgCake) {
+      svgCake.style.filter = 'drop-shadow(0 0 15px gold)';
+    }
+    shootHeavyConfetti();
+    // muncul pesan rahasia tambahan
+    const extraDiv = document.getElementById('extraSuprise');
+    extraDiv.innerHTML = '<span style="font-family:Dancing Script; font-size:1.2rem;">🎈 Mama super hebat! Love you infinity 🎈</span>';
+  }
+
+  // Fungsi blow manual atau mendeteksi tiup (Web Audio API)
+  let mediaStream = null;
+  let audioContext = null;
+  let sourceNode = null;
+  let isListening = false;
+
+  async function initMicrophoneBlowDetection() {
+    if(!navigator.mediaDevices || !window.AudioContext) {
+      document.getElementById('micTip').innerHTML = "🎤 Mikrofon tidak didukung browser, gunakan tombol tiup ya!";
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaStream = stream;
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      sourceNode = audioContext.createMediaStreamSource(stream);
+      const analyser = audioContext.createAnalyser();
+      analyser.fftSize = 256;
+      sourceNode.connect(analyser);
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      
+      function detectBlow() {
+        if(candlesBlown) {
+          if(isListening) stopListening();
+          return;
+        }
+        if(!audioContext || audioContext.state !== 'running') return;
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for(let i=0; i<dataArray.length; i++) sum += dataArray[i];
+        let avg = sum / dataArray.length;
+        // threshold tiup : rata2 > 100 dan ada frekuensi tinggi
+        if(avg > 90 && !candlesBlown) {
+          extinguishCandles();
+          stopListening();
+        }
+        if(!candlesBlown) requestAnimationFrame(detectBlow);
+      }
+      audioContext.resume().then(() => {
+        detectBlow();
+        isListening = true;
+        document.getElementById('micTip').innerHTML = "🎤 Mikrofon aktif! Coba tiup ke mic untuk padamkan lilin 🔥";
+      }).catch(e=>console.log);
+    } catch(err) {
+      document.getElementById('micTip').innerHTML = "🎤 Ijinkan mikrofon untuk fitur tiup ajaib";
+      console.log("mic error", err);
+    }
+  }
+
+  function stopListening() {
+    if(sourceNode && audioContext) {
+      try { sourceNode.disconnect(); } catch(e){}
+      if(mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+      }
+      if(audioContext) audioContext.close();
+      audioContext = null;
+      isListening = false;
+    }
+  }
+
+  // Tombol tiup manual
+  function blowCandlesManual() {
+    if(!candlesBlown) {
+      extinguishCandles();
+      stopListening();
+    }
+  }
+
+  // event listener untuk tombol + inisialisasi mikrofon setelah kartu dibuka
+  window.blowCandles = blowCandlesManual; // global dari tombol onclick di HTML ? tombol akan pakai eventListener
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const blowBtn = document.getElementById('blowBtn');
+    if(blowBtn) {
+      blowBtn.onclick = (e) => {
+        e.preventDefault();
+        blowCandlesManual();
+      };
+    }
+    // tambahkan floating saat delay
+    setInterval(() => {
+      if(document.getElementById('main-card').style.display === 'block') {
+        addFloatingItem();
+      }
+    }, 1800);
+  });
+
+  // ketika kartu terbuka, coba inisialisasi microfone, tapi tunggu interaksi (agar autoplay policy)
+  function tryInitMicAfterUserInteraction() {
+    if(document.getElementById('main-card').style.display === 'block' && !candlesBlown && !isListening) {
+      initMicrophoneBlowDetection();
+    }
+  }
+
+  // bisa panggil setelah klik di dalam kartu (body), atau trigger dari envelope
+  const originalOpen = openCard;
+  window.openCard = function() {
+    originalOpen();
+    setTimeout(() => {
+      // event listener sekali sentuh di area card untuk izin audio
+      const cardElem = document.getElementById('main-card');
+      const enableMic = () => {
+        tryInitMicAfterUserInteraction();
+        cardElem.removeEventListener('click', enableMic);
+        cardElem.removeEventListener('touchstart', enableMic);
+      };
+      cardElem.addEventListener('click', enableMic);
+      cardElem.addEventListener('touchstart', enableMic);
+    }, 500);
+  };
+
+  // awal floating bunga
+  setInterval(() => {
+    if(document.getElementById('main-card') && document.getElementById('main-card').style.display === 'block') addFloatingItem();
+    else if(document.getElementById('envelope-screen') && getComputedStyle(document.getElementById('envelope-screen')).display !== 'none') addFloatingItem();
+    else addFloatingItem(); // biar tetap ada
+  }, 800);
+</script>
+</body>
+</html>
